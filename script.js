@@ -34,9 +34,12 @@ const roles = [
     'WEBSITE DEVELOPMENT',
     'VIDEO EDITING',
     'GRAPHIC DESIGNING',
-    'SOFTWARE ENGINEERING'
+    'SOFTWARE ENGINEERING',
+    'AI FLEET MANAGEMENT SYSTEM',
+    'AI LEARNING MANAGEMENT SYSTEM'
 
 ];
+
 
 let roleIndex = 0;
 
@@ -112,6 +115,7 @@ if (menuToggle && mainNav) {
     });
 
 }
+
 
 
 // ===== ACTIVE NAVIGATION ON SCROLL =====
