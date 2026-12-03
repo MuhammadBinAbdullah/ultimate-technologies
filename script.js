@@ -11,12 +11,11 @@
 
 const SOCIAL_URLS = {
 
-    instagram: '',
+    instagram: 'https://www.instagram.com/ultimatetechnologies.store/',
     x: '',
     linkedin: '',
-    portfolio: '',
-    email: '',
-    youtube: ''
+    email: 'https://mail.google.com/mail/u/0/#inbox?compose=new',
+    youtube: 'https://www.youtube.com/@UltimateTechnologies.Store2000'
 
 };
 
