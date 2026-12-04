@@ -1495,3 +1495,51 @@ body.bright-mode .team-column p span {
         transition-duration: .01ms !important;
     }
 }
+.skill-contact-btn {
+    display: inline-block !important;
+    margin-top: 17px !important;
+    padding: 9px 13px !important;
+
+    background: #8CDEFF !important;
+    color: #063451 !important;
+
+    border: 1px solid #5BCBFF !important;
+    border-radius: 7px !important;
+
+    font-size: 12px !important;
+    font-weight: 900 !important;
+
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.skill-contact-btn:hover {
+    background: #5BCBFF !important;
+    color: #031E35 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(91,203,255,.3);
+}
+
+/* ===== SMALL SKILL IMAGE ===== */
+
+.skill-image {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+
+    margin: 5px 0 15px;
+    padding: 5px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Optional hover effect */
+
+.skill-card:hover .skill-image {
+    transform: scale(1.08);
+    transition: 0.3s ease;
+}
