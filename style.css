@@ -1,4 +1,3 @@
-
 :root {
     --bg: #050a13;
     --bg2: #081426;
@@ -1542,4 +1541,216 @@ body.bright-mode .team-column p span {
 .skill-card:hover .skill-image {
     transform: scale(1.08);
     transition: 0.3s ease;
+}
+/* ==============================
+   PRODUCTS SECTION
+================================ */
+
+.products-section,
+.ai-agents-section {
+    position: relative;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    position: relative;
+    padding: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(56,184,255,.22);
+    border-radius: 15px;
+    background: linear-gradient(
+        145deg,
+        rgba(12,32,54,.92),
+        rgba(5,15,29,.94)
+    );
+    transition: .3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 40px rgba(0,139,255,.15);
+}
+
+.product-image {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.035);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform .4s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-icon-image i {
+    font-size: 75px;
+    color: var(--cyan);
+    filter: drop-shadow(0 0 18px rgba(25,216,244,.4));
+}
+
+.product-tag {
+    display: inline-block;
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.product-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    font-weight: 900;
+    margin-bottom: 13px;
+}
+
+.product-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 90px;
+}
+
+.product-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 17px;
+    margin-top: 15px;
+    background: linear-gradient(110deg, #0879d7, #0cbbeb);
+    color: white;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.product-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,150,255,.25);
+}
+
+
+/* ==============================
+   AI AGENTS SECTION
+================================ */
+
+.agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.agent-card {
+    padding: 23px 18px;
+    min-height: 190px;
+    border: 1px solid rgba(56,184,255,.2);
+    border-radius: 12px;
+    background: linear-gradient(
+        145deg,
+        rgba(12,32,54,.9),
+        rgba(5,15,29,.95)
+    );
+    transition: .3s ease;
+}
+
+.agent-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 30px rgba(0,139,255,.12);
+}
+
+.agent-card > i {
+    display: block;
+    font-size: 27px;
+    color: var(--cyan);
+    margin-bottom: 19px;
+}
+
+.agent-card h3 {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    font-weight: 900;
+}
+
+.agent-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.agents-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+
+/* ==============================
+   BRIGHT MODE SUPPORT
+================================ */
+
+body.bright-mode .product-card,
+body.bright-mode .agent-card {
+    background: rgba(255,255,255,.9);
+}
+
+body.bright-mode .product-card h3,
+body.bright-mode .agent-card h3 {
+    color: #10253d;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .agents-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid,
+    .agents-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .product-card p {
+        min-height: auto;
+    }
+
+    .agent-card {
+        min-height: auto;
+    }
 }

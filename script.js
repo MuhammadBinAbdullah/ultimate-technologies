@@ -1,20 +1,15 @@
-
-// ======================================
-// ULTIMATE TECHNOLOGIES
-// MAIN JAVASCRIPT
-// ======================================
-
-
-// ===== SITE SETTINGS =====
-
-// Add your real social media URLs here.
+// ===== SOCIAL MEDIA LINKS =====
 
 const SOCIAL_URLS = {
 
     instagram: 'https://www.instagram.com/ultimatetechnologies.store/',
+
     x: '',
+
     linkedin: '',
+
     email: 'https://mail.google.com/mail/u/0/#inbox?compose=new',
+
     youtube: 'https://www.youtube.com/@UltimateTechnologies.Store2000'
 
 };
@@ -39,7 +34,6 @@ const roles = [
     'AI LEARNING MANAGEMENT SYSTEM'
 
 ];
-
 
 let roleIndex = 0;
 
@@ -99,7 +93,7 @@ if (menuToggle && mainNav) {
 
     // Close menu after clicking a navigation link.
 
-    mainNav.querySelectorAll('a').forEach(link => {
+    mainNav.querySelectorAll('a.nav-link').forEach(link => {
 
         link.addEventListener('click', () => {
 
@@ -117,10 +111,38 @@ if (menuToggle && mainNav) {
 }
 
 
-
 // ===== ACTIVE NAVIGATION ON SCROLL =====
 
 const navLinks = [...document.querySelectorAll('.nav-link')];
+
+function setActiveNav(hash) {
+
+    navLinks.forEach(link => {
+
+        link.classList.toggle(
+            'active',
+            link.getAttribute('href') === hash
+        );
+
+    });
+
+}
+
+
+// Update active navigation when clicked.
+
+navLinks.forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        setActiveNav(link.getAttribute('href'));
+
+    });
+
+});
+
+
+// Update active navigation while scrolling.
 
 if ('IntersectionObserver' in window) {
 
@@ -132,14 +154,7 @@ if ('IntersectionObserver' in window) {
 
                 if (entry.isIntersecting) {
 
-                    navLinks.forEach(link => {
-
-                        link.classList.toggle(
-                            'active',
-                            link.hash === `#${entry.target.id}`
-                        );
-
-                    });
+                    setActiveNav(`#${entry.target.id}`);
 
                 }
 
@@ -148,7 +163,7 @@ if ('IntersectionObserver' in window) {
         },
 
         {
-            rootMargin: '-35% 0px -55% 0px'
+            rootMargin: '-30% 0px -60% 0px'
         }
 
     );
@@ -212,14 +227,30 @@ if (contactForm) {
         event.preventDefault();
 
 
-        const form = new FormData(event.currentTarget);
+        const formData = new FormData(contactForm);
 
 
-        const name = form.get('name');
+        const name = formData.get('name');
 
-        const email = form.get('email');
+        const email = formData.get('email');
 
-        const message = form.get('message');
+        const message = formData.get('message');
+
+        const note = document.getElementById('formNote');
+
+
+        if (CONTACT_EMAIL === 'YOUR-EMAIL@example.com') {
+
+            if (note) {
+
+                note.textContent =
+                    'Please add your official email address in script.js to enable message sending.';
+
+            }
+
+            return;
+
+        }
 
 
         const subject = encodeURIComponent(
@@ -237,17 +268,6 @@ Message:
 ${message}`
 
         );
-
-
-        if (CONTACT_EMAIL === 'YOUR-EMAIL@example.com') {
-
-            document.getElementById('formNote').textContent =
-
-                'Please configure your official team email in script.js.';
-
-            return;
-
-        }
 
 
         // Open visitor's email application.
@@ -324,7 +344,11 @@ if (themeToggle) {
 
     catch (error) {
 
-        console.warn('Theme preference could not be restored.');
+        setBrightMode(false);
+
+        console.warn(
+            'Theme preference could not be restored.'
+        );
 
     }
 
@@ -355,7 +379,9 @@ if (themeToggle) {
 
         catch (error) {
 
-            console.warn('Theme preference could not be saved.');
+            console.warn(
+                'Theme preference could not be saved.'
+            );
 
         }
 
